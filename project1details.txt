@@ -1,0 +1,8 @@
+1)http://localhost/project1/index.html
+2http://localhost/project1/signup1.htm
+l
+3)http://localhost/project1/login.html- username:hijkl pass:1234
+4)http://localhost/project1/home.php
+5)http://localhost/project1/appointments.php
+6)http://localhost/project1/prescriptions.php
+7)http://localhost/project1/reports.php

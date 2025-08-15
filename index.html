@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden; /* Hide horizontal scrollbar */
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Ensure container can grow beyond viewport height */
+            overflow-y: auto; /* Enable vertical scrolling */
+        }
+
+        .top-frame {
+            width: 100%;
+            background-color: #007bff; /* Background color for top frame */
+            box-sizing: border-box;
+        }
+
+        .site-name-bar {
+            padding: 10px 0; /* Thin height for the site name bar */
+            text-align: center;
+            width: 100%;
+            background-color: #007bff;
+            color: white;
+            font-size: 24px;
+        }
+
+        .nav-bar {
+            width: 100%;
+            background-color: #343a40;
+            padding: 15px 0; /* Increased padding for a thicker navbar */
+        }
+
+        .nav-bar ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+        }
+
+        .nav-bar ul li {
+            margin: 0 20px; /* Spacing between menu items */
+        }
+
+        .nav-bar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px; /* Font size for navigation links */
+            padding: 10px 15px; /* Padding around links */
+        }
+
+        .info-frame {
+            width: 100%;
+            height: 400px; /* Adjust height as needed */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-sizing: border-box;
+            margin-top: 10px; /* Space below the navbar */
+        }
+
+        .info-content {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.4); /* More transparent background */
+            padding: 30px; /* Padding for a broader text box */
+            border-radius: 8px;
+            max-width: 90%; /* Increased width */
+        }
+
+        .info-content h2 {
+            margin-bottom: 10px;
+            font-size: 28px; /* Font size for headings */
+        }
+
+        .info-content p {
+            font-size: 18px; /* Font size for paragraph text */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Top Frame: Website Name and Navigation Bar -->
+        <header class="top-frame">
+            <div class="site-name-bar">
+                <h1>MedLife</h1>
+            </div>
+            <nav class="nav-bar">
+                <ul>
+                    <li><a href="login.html">Login</a></li> <!-- Link to index page -->
+                    <li><a href="signup1.html">Signup</a></li>
+                    <li><a href="help.html">Help</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Info Frames -->
+        <div class="info-frame" style="background-image: url('https://agevital.com/wp-content/uploads/2016/11/Depositphotos_6297956_schedule_an_appointment_dark.jpg');">
+            <div class="info-content">
+                <h2>Welcome to MedLife</h2>
+                <p>Your one-stop solution for all your medical records.</p>
+            </div>
+        </div>
+        <div class="info-frame" style="background-image: url('image4.jpg');">
+            <div class="info-content">
+                <h2>Easy Access</h2>
+                <p>Manage your prescriptions, appointments, and reports easily.</p>
+            </div>
+        </div>
+        <div class="info-frame" style="background-image: url('https://assets.website-files.com/61863b3780976aa4a7f0f5f3/6387a59835f559d4a5434ec9_medical-records.jpg');">
+            <div class="info-content">
+                <h2>Secure & Private</h2>
+                <p>Your data is protected with the highest security standards.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
