@@ -1,0 +1,108 @@
+<?php
+session_start();
+
+// Check if the user is logged in
+if (!isset($_SESSION['user'])) {
+    echo 'User not logged in.';
+    exit();
+}
+
+// Retrieve user details from the session
+$user = $_SESSION['user'];
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports</title>
+    <link rel="stylesheet" href="prescriptions.css"> <!-- Link to your CSS -->
+</head>
+<body>
+    <div class="container">
+        <!-- Reports Heading -->
+        <header class="page-header">
+            <h1>Reports</h1>
+        </header>
+
+        <!-- User Details Frame -->
+        <section class="user-details">
+            <h2>User Details</h2>
+            <p><strong>First Name:</strong> <?php echo htmlspecialchars($user['first_name']); ?></p>
+            <p><strong>Last Name:</strong> <?php echo htmlspecialchars($user['last_name']); ?></p>
+            <p><strong>Email:</strong> <?php echo htmlspecialchars($user['email']); ?></p>
+            <p><strong>Date of Birth:</strong> <?php echo htmlspecialchars($user['dob']); ?></p>
+            <p><strong>Blood Group:</strong> <?php echo htmlspecialchars($user['blood_group']); ?></p>
+        </section>
+
+        <!-- Upload New Button -->
+        <section class="upload-section">
+            <button class="upload-button" onclick="document.getElementById('file-upload').click();">Upload New</button>
+            <input type="file" id="file-upload" style="display: none;" onchange="uploadFile()" />
+        </section>
+
+        <!-- Table of Uploaded Files -->
+        <section class="files-section">
+            <h2>Uploaded Files</h2>
+            <table id="files-table">
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">Date</th>
+                        <th style="width: 70%;">File</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Existing files will be listed here -->
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script>
+        function uploadFile() {
+            const fileInput = document.getElementById('file-upload');
+            const table = document.getElementById('files-table').getElementsByTagName('tbody')[0];
+            
+            const file = fileInput.files[0];
+            if (file) {
+                const date = new Date().toISOString().split('T')[0]; // Get current date in YYYY-MM-DD format
+                const newRow = table.insertRow(); // Create a new row
+
+                // Create date cell
+                const dateCell = newRow.insertCell(0);
+                dateCell.textContent = date;
+
+                // Create file cell with link, open button, and remove button
+                const fileCell = newRow.insertCell(1);
+                const fileContainer = document.createElement('div');
+                fileContainer.className = 'file-container';
+
+                const fileLink = document.createElement('a');
+                fileLink.href = URL.createObjectURL(file);
+                fileLink.textContent = file.name;
+                fileLink.target = '_blank';
+
+                const openButton = document.createElement('button');
+                openButton.textContent = 'Open';
+                openButton.className = 'open-button';
+                openButton.onclick = function() {
+                    window.open(fileLink.href, '_blank');
+                };
+
+                const removeButton = document.createElement('button');
+                removeButton.textContent = 'Remove';
+                removeButton.className = 'remove-button';
+                removeButton.onclick = function() {
+                    table.deleteRow(newRow.rowIndex - 1);
+                };
+
+                fileContainer.appendChild(fileLink);
+                fileContainer.appendChild(openButton);
+                fileContainer.appendChild(removeButton);
+                fileCell.appendChild(fileContainer);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<?php
+session_start();
+
+// Check if user ID is set in the session
+if (!isset($_SESSION['user']['id'])) {
+    die('User ID is not set in the session.');
+}
+
+// Retrieve user ID from session
+$user_id = $_SESSION['user']['id'];
+
+// Connect to the database (make sure to replace with your actual connection details)
+$mysqli = new mysqli('localhost', 'root', 'rootb', 'medlife_db');
+
+// Check connection
+if ($mysqli->connect_error) {
+    die('Connection failed: ' . $mysqli->connect_error);
+}
+
+// Query to get appointments for the logged-in user
+$sql = "SELECT date, time, hospital FROM appointments WHERE id = ?";
+$stmt = $mysqli->prepare($sql);
+
+if (!$stmt) {
+    die('Prepare failed: ' . $mysqli->error);
+}
+
+$stmt->bind_param("i", $user_id);
+
+if (!$stmt->execute()) {
+    die('Execute failed: ' . $stmt->error);
+}
+
+$result = $stmt->get_result();
+
+// Fetch appointments into an array
+$appointments = [];
+while ($row = $result->fetch_assoc()) {
+    $appointments[] = $row;
+}
+
+// Close the statement and connection
+$stmt->close();
+$mysqli->close();
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Your Appointments</h1>
+    <table class="appointments-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Hospital</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php if (empty($appointments)): ?>
+                <tr>
+                    <td colspan="3">No appointments found.</td>
+                </tr>
+            <?php else: ?>
+                <?php foreach ($appointments as $appointment): ?>
+                    <tr>
+                        <td><?php echo htmlspecialchars($appointment['date']); ?></td>
+                        <td><?php echo htmlspecialchars($appointment['time']); ?></td>
+                        <td><?php echo htmlspecialchars($appointment['hospital']); ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </tbody>
+    </table>
+</body>
+</html>

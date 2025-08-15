@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            background-color: #f0f4f8; /* Light background color */
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .site-name-bar {
+            background-color: #007BFF; /* Blue color */
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .header {
+            background-color: #0056b3; /* Darker blue color */
+            color: white;
+            padding: 10px;
+        }
+
+        .header nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .header nav ul li {
+            margin: 0 15px;
+        }
+
+        .header nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .main-content {
+            display: flex;
+            margin-top: 10px;
+            flex: 1;
+        }
+
+        .user-details {
+            background-color: #ffffff; /* White background */
+            border: 1px solid #ddd;
+            padding: 20px;
+            width: 40%; /* 40% width */
+            box-sizing: border-box; /* Include padding and border in element's total width and height */
+            border-radius: 8px; /* Rounded corners */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+        }
+
+        .frames-container {
+            display: flex;
+            flex-direction: column;
+            width: 60%; /* Remaining width */
+            box-sizing: border-box; /* Include padding and border in element's total width and height */
+        }
+
+        .frame {
+            background-color: #ffffff; /* White background */
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 20px; /* Space between frames */
+            text-align: center;
+            border-radius: 8px; /* Rounded corners */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+        }
+
+        .frame.prescriptions {
+            flex: 0 0 33.33%; /* 40% width */
+        }
+
+        .frame.appointments, .frame.reports {
+            flex: 0 0 33.33%; /* 33.33% width */
+        }
+
+        button {
+            background-color: #007BFF; /* Blue color */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0056b3; /* Darker blue color on hover */
+        }
+
+</head>
+<body>
+    <div class="container">
+        <header class="site-name-bar">
+            <h1>My Medical Website</h1>
+        </header>
+
+        <header class="header">
+            <nav>
+                <ul>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup1.html">Signup</a></li>
+                        <li><a href="help.html">Signup</a></li>
+                        <li><a href="logout.php">Logout</a></li>
+                    </ul>
+                </nav>
+            </header>
+    
+            <div class="main-content">
+                <div class="user-details">
+                    <h2>User Details</h2>
+                    <p><strong>First Name:</strong> <span id="firstName"></span></p>
+                    <p><strong>Last Name:</strong> <span id="lastName"></span></p>
+                    <p><strong>Email:</strong> <span id="email"></span></p>
+                    <p><strong>Date of Birth:</strong> <span id="dob"></span></p>
+                    <p><strong>Blood Group:</strong> <span id="bloodGroup"></span></p>
+                </div>
+    
+                <div class="frames-container">
+                    <div class="frame">
+                        <h3>Appointments</h3>
+                        <!-- Appointment content here -->
+                    </div>
+                    <div class="frame">
+                        <h3>Prescriptions</h3>
+                        <!-- Prescription content here -->
+                    </div>
+                    <div class="frame">
+                        <h3>Reports</h3>
+                        <!-- Reports content here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <script>
+            // Extract query parameters from the URL
+            const urlParams = new URLSearchParams(window.location.search);
+    
+            // Get elements to display user details
+            document.getElementById('firstName').textContent = urlParams.get('firstName');
+            document.getElementById('lastName').textContent = urlParams.get('lastName');
+            document.getElementById('email').textContent = urlParams.get('email');
+            document.getElementById('dob').textContent = urlParams.get('dob');
+            document.getElementById('bloodGroup').textContent = urlParams.get('bloodGroup');
+        </script>
+    </body>
+    </html>
